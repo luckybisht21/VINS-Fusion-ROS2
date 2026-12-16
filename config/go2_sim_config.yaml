@@ -1,0 +1,57 @@
+%YAML:1.0
+
+#common parameters
+imu: 1
+num_of_cam: 1
+
+imu_topic: "/livox/imu"
+image0_topic: "/camera/front_camera/image_raw"
+output_path: "/ros2_ws/vins_output/"
+
+cam0_calib: "go2_cam0_pinhole.yaml"
+image_width: 640
+image_height: 480
+
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 1
+
+body_T_cam0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [0, 0, 1, 0.38,
+          -1, 0, 0, 0,
+          0, -1, 0, 0.06,
+          0, 0, 0, 1]
+
+#Multiple thread support
+multiple_thread: 1
+
+#feature tracker parameters
+max_cnt: 150
+min_dist: 30
+freq: 10
+F_threshold: 1.0
+show_track: 1
+flow_back: 1
+
+#optimization parameters
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+#imu parameters
+acc_n: 0.1
+gyr_n: 0.01
+acc_w: 0.001
+gyr_w: 0.0001
+g_norm: 9.81007
+
+#unsynchronization parameters
+estimate_td: 1
+td: 0.0
+
+#loop closure parameters
+load_previous_pose_graph: 0
+pose_graph_save_path: "/ros2_ws/vins_output/pose_graph/"
+save_image: 1
